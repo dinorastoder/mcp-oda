@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "mcp-oda": {
+      "command": "npx",
+      "args": ["tsx", "${workspaceFolder}/src/index.ts", "mcp"]
+    }
+  }
+}

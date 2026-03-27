@@ -155,12 +155,15 @@ export class OdaServer {
 
   // Auth helper
   async auth(username?: string, password?: string) {
-    if (!username || !password) {
+    const resolvedUsername = username || process.env.MCP_ODA_AUTH_USER;
+    const resolvedPassword = password || process.env.MCP_ODA_AUTH_PASS;
+
+    if (!resolvedUsername || !resolvedPassword) {
       console.error(
-        "HTTP-based auth requires --user and --pass arguments.",
+        "HTTP-based auth requires credentials via --user/--pass or env vars MCP_ODA_AUTH_USER/MCP_ODA_AUTH_PASS.",
       );
       console.error(
-        "Usage: mcp-oda auth login --user <email> --pass <password>",
+        "Usage: mcp-oda auth login [--user <email> --pass <password>]",
       );
       process.exit(1);
     }
@@ -170,7 +173,7 @@ export class OdaServer {
     const client = new OdaClient(cookiePath);
 
     console.error("Attempting automated login...");
-    const success = await client.login(username, password);
+    const success = await client.login(resolvedUsername, resolvedPassword);
 
     if (success) {
       const userName = await client.checkUser();

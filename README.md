@@ -58,6 +58,13 @@ Authenticate with your Oda account:
 npx github:gbbirkisson/mcp-oda auth login --user your@email.com --pass yourpassword
 ```
 
+Or provide credentials through environment variables:
+
+```bash
+MCP_ODA_AUTH_USER="your@email.com" MCP_ODA_AUTH_PASS="yourpassword" \
+  npx github:gbbirkisson/mcp-oda auth login
+```
+
 Verify your login status:
 
 ```bash
@@ -94,6 +101,7 @@ npx github:gbbirkisson/mcp-oda recipe remove 123
 
 # Authentication
 npx github:gbbirkisson/mcp-oda auth login --user your@email.com --pass yourpassword
+# Or: MCP_ODA_AUTH_USER/MCP_ODA_AUTH_PASS
 npx github:gbbirkisson/mcp-oda auth logout
 npx github:gbbirkisson/mcp-oda auth user
 
