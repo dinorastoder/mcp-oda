@@ -48,8 +48,8 @@ const authCmd = program.command("auth").description("Authentication commands");
 authCmd
   .command("login")
   .description("Log in with email and password")
-  .option("--user <email>", "Email for login")
-  .option("--pass <password>", "Password for login")
+  .option("--user <email>", "Email for login (or MCP_ODA_AUTH_USER)")
+  .option("--pass <password>", "Password for login (or MCP_ODA_AUTH_PASS)")
   .action(async (cmdOpts) => {
     const opts = program.opts();
     const server = new OdaServer(opts.dataDir);
